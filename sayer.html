@@ -1235,7 +1235,58 @@ html #clist .row small,html #sres .row small{font-size:15px}
 .pbm .mi{position:absolute;inset:0;width:auto;height:auto;margin:0;background-size:contain;background-repeat:no-repeat;background-position:center}
 .pm1{left:3%;top:6%;transform:rotate(-14deg)}.pm2{right:4%;top:4%;transform:rotate(14deg)}.pm3{right:9%;top:50%;transform:rotate(-8deg);width:22%}
 .phl{padding:3px 16px 0;font-size:16px;font-weight:600;opacity:.92}
-.prof.pac:not(.pxd) .phl{text-align:center}.prof.par:not(.pxd) .phl{text-align:right}</style></head>
+.prof.pac:not(.pxd) .phl{text-align:center}.prof.par:not(.pxd) .phl{text-align:right}</style><style id="pc-prof">
+/* ПК: профиль как на референсе — по центру, одна общая карточка, подпись над значением */
+@media (min-width:900px){
+ html #pgb .prof{max-width:640px;margin-left:auto;margin-right:auto}
+ /* шапка по центру (если не выбрано «Справа») */
+ html .prof:not(.par):not(.pxd) .pavr{left:50%}
+ html .prof:not(.par):not(.pxd) .av.pav{margin-left:-48px}
+ html .prof:not(.par) .pnr{justify-content:center;text-align:center}
+ html .prof:not(.par) .pst,html .prof:not(.par) .phl{text-align:center}
+ html .prof .pst{font-size:15px}
+ /* баланс */
+ html .prof .pbal{margin:12px 0 16px}
+ html .prof .pbal button{background:rgba(127,127,127,.14);border:1px solid rgba(127,127,127,.35);font-size:15px;font-weight:600;padding:7px 16px}
+ /* общая карточка: номер, юзернейм, о себе, бейджи */
+ html .prof .pc,html .prof .pc+.bdbox{position:relative;box-sizing:border-box;width:calc(100% - 32px);max-width:560px;margin:0 auto;padding:14px 20px;border-radius:0;background:var(--cd)}
+ html .prof .pc{display:flex;flex-direction:column-reverse}
+ html .prof .pc:not(.pc+.pc){border-top-left-radius:22px;border-top-right-radius:22px}
+ html .prof .pc:not(:has(+.pc)):not(:has(+.bdbox)){border-bottom-left-radius:22px;border-bottom-right-radius:22px}
+ html .prof .pc+.pc::before,html .prof .pc+.bdbox::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(127,127,127,.3)}
+ html .prof .pc+.bdbox{border:0!important;border-radius:0 0 22px 22px}
+ html .prof .pc b{font-size:17px;font-weight:500}
+ html .prof .pc small{margin:0 0 5px;font-size:14px;font-weight:600;color:var(--tx);opacity:.8}
+ html .prof .pc+.bdbox .bdhd b{font-size:14px;font-weight:600;opacity:.8}
+ /* «На Sayer с …» слева, с иконкой календаря */
+ html .prof .since{box-sizing:border-box;width:calc(100% - 32px);max-width:560px;margin:0 auto;text-align:left;padding:14px 4px 6px;font-size:14px}
+ html .prof .since::before{content:"";display:inline-block;width:15px;height:15px;margin-right:8px;vertical-align:-2px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") center/contain no-repeat}
+ /* подарки: плитки прямо на фоне, 3 в ряд */
+ html .prof .ppill span{padding:9px 30px;font-size:15px;background:rgba(127,127,127,.2)}
+ html .prof .pgc{background:none;box-sizing:border-box;width:calc(100% - 32px);max-width:560px;margin:0 auto}
+ html .prof .gtl{gap:10px;padding:8px 0 14px}
+}
+</style>
+<style id="nft-compact">
+/* окно NFT: компактнее, как у NFT-номера и юзернеймов; у ника владельца нет серой плашки */
+html .tbl .owr{background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important;border:0!important}
+html #gpb .gh.nftw{padding:48px 12px 14px}
+html #gpb .gh.nftw .gimg{width:140px;height:140px;margin:0 auto 6px}
+html #gpb .gh.nftw h2{font-size:22px;margin-top:4px}
+html #gpb .gh.nftw .subc{font-size:14px;margin-top:1px}
+html #gpb .gh.nftw+div{padding:8px 12px!important}
+html #gpb .gh.nftw+div .okb{padding:9px 4px!important;font-size:13px!important;border-radius:22px}
+html #gpb .gh.nftw~.tbl.sm{margin:6px 12px}
+html #gpb .gh.nftw~.tbl.sm .tr b,html #gpb .gh.nftw~.tbl.sm .tr span{padding:9px 14px;font-size:15px}
+html #gpb .gh.nftw~.pad{padding-top:6px;padding-bottom:6px}
+</style>
+<style id="sx-css">
+html[data-pw-chat] .m,html[data-pw-chat] #msgs *{animation:none!important}
+html[data-pw-fx] .bgfx,html[data-pw-fx] .nfo{display:none!important}
+html[data-pw-sm] *{transition-duration:.01s!important;animation-duration:.01s!important}
+html[data-pw-call] #call *{animation:none!important}
+</style>
+</head>
 <body>
 <script>
 (function(){var H="e00286f6d473a05c9c4da5013b0e8a1a70d7dff0d34b33570330d8e45b46e060",K="sayer_gate";
@@ -1901,7 +1952,7 @@ function renderMain(){setTimeout(gselPaint,0);
   else if(tab==="contacts"){x='<div class="ttl">Контакты</div><div class="cd">'+rw("plus","#34c759","Найти и добавить контакт","По имени или @юзернейму","findc")+rw("user","#7c5cff","Создать группу","Выберите двух или больше людей","gnew")+chats.map(function(c,i){return c.gid?"":'<button class="row" data-a="chat" data-v="'+i+'">'+cav(i)+'<div class="t"><b>'+peerSeal(i)+nmP(cstate(i))+vfc(i)+esc(c.n)+vfr(i)+'</b><small>'+stTxt(i)+'</small></div></button>'}).join("")+'</div>'}
   else if(tab==="settings"){
     x='<div class="hd"><div class="bar"><button class="cb" data-a="qr" aria-label="QR">'+ico("qr")+'</button><span style="display:flex;gap:6px"><button class="cb" data-a="findc" aria-label="Поиск">'+ico("search")+'</button><button class="cb" data-a="pmenu" aria-label="Меню">'+ico("dots")+'</button></span></div>'+avH(stOf(),S.name[0]||"А",S.ph)+'<h2>'+ownSeal()+nmP(stOf())+(myFx()?nfxH(fname(),myFx()):esc(fname()))+'</h2><p>'+(phone()?phone()+' • ':'')+unxH(S.names[S.main],myUx())+'</p></div>'+
-    '<div class="cd">'+rw("user","#2f9bf0","Изменить профиль","Имя, «О себе», оформление ника","pg","acc")+rw("chat","#f59f1c","Настройки чатов","Обои, ночной режим, анимации","pg","chs")+rw("pal","#af52de","Оформление","Палитры и свой цвет","pg","theme")+rw("lock","#34c759","Конфиденциальность","Код-пароль, блокировки, время захода","pg","priv")+rw("bell","#ff453a","Уведомления","Звук, вибрация, не беспокоить","pg","ntf")+rw("pie","#3b6df0","Данные и память","Память, кэш, резервная копия","pg","data")+rw("folder","#2f9bf0","Папки с чатами",(S.fld&&S.fld.length?S.fld.length+" шт.":"Сортировка чатов по папкам"),"pg","fold")+rw("dev","#30b0c7","Устройства",devSub(),"pg","dev")+rw("batt","#ff9f0a","Энергосбережение",S.perf?"Лёгкий режим включён":"Лёгкий режим для слабых устройств","pg","perf")+'</div>'+
+    '<div class="cd">'+rw("user","#2f9bf0","Изменить профиль","Имя, «О себе», оформление ника","pg","acc")+rw("chat","#f59f1c","Настройки чатов","Обои, ночной режим, анимации","pg","chs")+rw("pal","#af52de","Оформление","Палитры и свой цвет","pg","theme")+rw("lock","#34c759","Конфиденциальность","Код-пароль, блокировки, время захода","pg","priv")+rw("bell","#ff453a","Уведомления","Звук, вибрация, не беспокоить","pg","ntf")+rw("pie","#3b6df0","Данные и память","Память, кэш, резервная копия","pg","data")+rw("folder","#2f9bf0","Папки с чатами",(S.fld&&S.fld.length?S.fld.length+" шт.":"Сортировка чатов по папкам"),"pg","fold")+rw("dev","#30b0c7","Устройства",devSub(),"pg","dev")+rw("batt","#ff9f0a","Энергосбережение",S.perf?"Включено":(S.pw&&S.pw.auto?"Авто · при заряде ≤ 10%":"Выкл."),"pg","perf")+'</div>'+
     '<div class="cd">'+rw("gift","#af52de","Магазин","11 коллекций подарков","pg","shop")+rw("tag","#ff375f","Маркет","Покупка и продажа NFT","pg","mk")+rw("plus","#bf5af2","Sayer Premium",S.prem?"До "+pdate():"1000 "+EN+" за 6 месяцев","prem",undefined,S.prem?"активен":"")+'</div>'+
     '<div class="cd">'+rw("em","#1e9e55","Баланс: "+cn()+" "+E,"1 "+EN+" = "+RATE.toFixed(2)+" $ · ≈ "+(cn()*RATE).toFixed(2)+" $ · "+(ADMIN?"нажмите: +100":"задания и награды"),"bonus")+rw("trash","#8e8e93","Сбросить данные","Начать заново","reset")+'</div><p class="nt" style="text-align:center;padding:20px"><span class="lg" style="width:48px;height:48px;font-size:34px;display:flex;margin:0 auto 8px"></span>Sayer 1.0'+(ADMIN?'<br><b style="color:#ff453a">BETA · режим администратора</b>':'')+'</p>';
   }else if(tab==="profile"){x=profH()}
@@ -2319,7 +2370,7 @@ function mkPub(s){var nf=s.num>=0&&s.nums&&s.nums[s.num]?s.nums[s.num]:null,gs=[
  (s.pg||[]).forEach(function(it){if(it.hid||gs.length>=60)return;var b={id:"p"+it.id,from:it.from||"",to:it.to||"",msg:it.msg||"",sg:it.sg?1:0,pin:it.pin?1:0,hid:0,dt:it.dt||0};
   if(it.t==="nft"){var g=(s.gifts||[]).filter(function(x){return x.n==it.n})[0];if(!g)return;b.t="nft";b.g=g}else{b.t=it.t;b.c=it.c}gs.push(b)});
  var eqg=s.eq!=null?(s.gifts||[]).filter(function(x){return x.n==s.eq})[0]||null:null;
- return{eq:eqg,bnr:okBn(s.banner),lg:s.login,names:s.names&&s.names.length?s.names:["user"],main:s.names&&s.names[s.main]?s.main:0,name:s.name||"",sur:s.sur||"",ph:s.ph||"",bio:s.bio||"",bd:s.bd||"",prem:!!s.prem,reg:realId(s.login),bk:s.bk||[],id:s.id||"",cr:s.created||Date.now(),phone:(s.hidePh||nf)?"":(s.phone||""),nft:s.hidePh?null:nf,plc:(s.prem&&okc(s.plc))?s.plc:"",acc:s.acc||"active",frm:s.frq||"",pbg:okPbg(s.pbg),vfi:okVfi(s.vfi),pal:okPal(s.pal),hbg:(s.hbg==="nft"&&eqg)?1:0,hdr:s.hdr?1:0,un:(s.su||0)+(s.dc||[]).reduce(function(n,d){return n+(d.u||0)},0),gifts:gs,nb:pubNb(s),ub:(s.adm&&s.unbg)?s.unbg:null,ls:(s.pv&&s.pv.ls)?1:0,fx:(s.prem&&s.nk)?s.nk:(s.nfx||null),ux:(s.prem&&s.uxs)?s.uxs:null}}
+ return{eq:eqg,bnr:okBn(s.banner),lg:s.login,names:s.names&&s.names.length?s.names:["user"],main:s.names&&s.names[s.main]?s.main:0,name:s.name||"",sur:s.sur||"",ph:(s.pv&&s.pv.hp)?"":(s.ph||""),bio:s.bio||"",bd:s.bd||"",prem:!!s.prem,reg:realId(s.login),bk:s.bk||[],id:s.id||"",cr:s.created||Date.now(),phone:(s.hidePh||nf)?"":(s.phone||""),nft:s.hidePh?null:nf,plc:(s.prem&&okc(s.plc))?s.plc:"",acc:s.acc||"active",frm:s.frq||"",pbg:okPbg(s.pbg),vfi:okVfi(s.vfi),pal:okPal(s.pal),hbg:(s.hbg==="nft"&&eqg)?1:0,hdr:s.hdr?1:0,un:(s.su||0)+(s.dc||[]).reduce(function(n,d){return n+(d.u||0)},0),gifts:gs,nb:pubNb(s),ub:(s.adm&&s.unbg)?s.unbg:null,ls:(s.pv&&s.pv.ls)?1:0,fx:(s.prem&&s.nk)?s.nk:(s.nfx||null),ux:(s.prem&&s.uxs)?s.uxs:null}}
 function pubRead(lg){var r=lsGet("sy_pub_"+lg),p=null;if(r){try{p=JSON.parse(r);p._raw=r}catch(e){p=null}}
  if(!p){var s=acctState(lg);if(!s)return null;p=mkPub(s);var js=JSON.stringify(p);lsSet("sy_pub_"+lg,js);p._raw=js}return p}
 function pubOf(lg,d){var p=lg===S.login?mkPub(S):pubRead(lg);
@@ -3347,11 +3398,31 @@ let auth=getAuth(app),db=initializeFirestore(app,{experimentalAutoDetectLongPoll
 const em=l=>l+"@sayer.app", me=()=>auth.currentUser?auth.currentUser.email.split("@")[0]:"";
 const _ls=window.lsSet; let unsubs=[],started="",lastHb=0,stT=0,inFlag=0;
 function hook(k,v){const l=me();if(!l)return;
- if(k==="sy_pub_"+l)setDoc(doc(db,"pub",l),{j:v},{merge:true}).catch(e=>{console.warn(e);setTimeout(()=>{if(me()===l)setDoc(doc(db,"pub",l),{j:v},{merge:true}).catch(console.warn)},5000)});
+ if(k==="sy_pub_"+l)setDoc(doc(db,"pub",l),{j:e2inj(l,v)},{merge:true}).catch(e=>{console.warn(e);setTimeout(()=>{if(me()===l)setDoc(doc(db,"pub",l),{j:e2inj(l,v)},{merge:true}).catch(console.warn)},5000)});
  else if(k==="sy_hb_"+l){const n=Date.now();if(n-lastHb>60000){lastHb=n;setDoc(doc(db,"pub",l),{hb:n},{merge:true}).catch(()=>{})}}
  else if(k===SK+l){clearTimeout(stT);stT=setTimeout(()=>{if(auth.currentUser)setDoc(doc(db,"states",auth.currentUser.uid),{j:v,ts:Date.now()}).catch(console.warn)},4000)}}
 window.lsSet=function(k,v){const r=_ls(k,v);if(!inFlag)hook(k,v);return r};
 function put(k,v){inFlag=1;try{_ls(k,v)}finally{inFlag=0}}
+/* ===== E2E: сквозное шифрование личных сообщений и подарков (ключ только на устройстве) ===== */
+const E2E=!!(window.crypto&&crypto.subtle&&window.indexedDB),PKPUB={},EK={},e2pk=new Map();
+const e2b=b=>{const u=new Uint8Array(b);let t="";for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(t)};
+const e2un=t=>{const a=atob(t),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return u};
+const e2te=new TextEncoder(),e2td=new TextDecoder(),e2alg={name:"ECDH",namedCurve:"P-256"};
+function e2db(){return new Promise((res,rej)=>{const r=indexedDB.open("sy_e2e",1);r.onupgradeneeded=()=>r.result.createObjectStore("k");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function e2get(l){const d=await e2db();const v=await new Promise((res,rej)=>{const q=d.transaction("k").objectStore("k").get(l);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)});if(v)EK[l]=v;return v}
+async function e2put(l,v){const d=await e2db();return new Promise((res,rej)=>{const q=d.transaction("k","readwrite").objectStore("k").put(v,l);q.onsuccess=()=>res();q.onerror=()=>rej(q.error)})}
+async function e2ensure(l){if(EK[l])return EK[l];let r=await e2get(l);if(!r){const p=await crypto.subtle.generateKey(e2alg,false,["deriveBits"]);r={priv:p.privateKey,pub:e2b(await crypto.subtle.exportKey("raw",p.publicKey))};await e2put(l,r);try{localStorage.setItem("sy_epend_"+l,"1")}catch(_){}}EK[l]=r;return r}
+async function e2key(priv,pub,use){const bits=await crypto.subtle.deriveBits({name:"ECDH",public:pub},priv,256);const hk=await crypto.subtle.importKey("raw",bits,"HKDF",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"HKDF",hash:"SHA-256",salt:new Uint8Array(0),info:e2te.encode("sayer-e2e-v1")},hk,{name:"AES-GCM",length:256},false,use)}
+async function e2enc(from,to,pkB64,text){const rp=await crypto.subtle.importKey("raw",e2un(pkB64),e2alg,false,[]);const ep=await crypto.subtle.generateKey(e2alg,false,["deriveBits"]);const k=await e2key(ep.privateKey,rp,["encrypt"]);const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:e2te.encode(from+">"+to)},k,e2te.encode(text));return JSON.stringify({x:"e2e1",e:e2b(await crypto.subtle.exportKey("raw",ep.publicKey)),i:e2b(iv),c:e2b(ct)})}
+async function e2dec(l,from,o){const r=EK[l]||await e2get(l);if(!r||!r.priv)return null;const ep=await crypto.subtle.importKey("raw",e2un(o.e),e2alg,false,[]);const k=await e2key(r.priv,ep,["decrypt"]);const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:e2un(o.i),additionalData:e2te.encode(from+">"+l)},k,e2un(o.c));return JSON.parse(e2td.decode(pt))}
+async function e2getPk(to){const c=e2pk.get(to);if(c&&Date.now()-c.t<300000)return c.k;const d=await getDoc(doc(db,"pub",to));let k="";if(d.exists()){try{k=String(JSON.parse(d.data().j||"{}").pk||"")}catch(_){}}e2pk.set(to,{k,t:Date.now()});return k}
+/* нет ключа у получателя (старая версия, служебный аккаунт) — уходит как раньше; сеть недоступна — бросаем, сообщение остаётся в очереди */
+async function e2body(to,body){if(!E2E)return body;const k=await e2getPk(to);if(!k)return body;let t;try{t=await e2enc(body.from,to,k,body.env)}catch(_){return body}if(t.length>690000)return body;return{...body,env:t}}
+function e2inj(l,v){const k=PKPUB[l];if(!k)return v;try{const o=JSON.parse(v);o.pk=k;return JSON.stringify(o)}catch(_){return v}}
+async function e2init(l){if(!E2E)return;try{const r=await e2ensure(l);const d=await getDoc(doc(db,"pub",l));let sp="";if(d.exists()){try{sp=String(JSON.parse(d.data().j||"{}").pk||"")}catch(_){}}
+ const pend=localStorage.getItem("sy_epend_"+l)==="1";
+ if(pend||!sp){PKPUB[l]=r.pub;const v=lsGet("sy_pub_"+l);if(v){await setDoc(doc(db,"pub",l),{j:e2inj(l,v)},{merge:true});localStorage.removeItem("sy_epend_"+l)}}
+ else PKPUB[l]=sp}catch(e){console.warn("e2e",e)}}
 let joined="",joining=null,inQ=Promise.resolve();const seenIn=new Set(),pubRetry=new Map();
 function join(){const u=auth.currentUser;if(!u||!window.GATE)return Promise.resolve(false);if(joined===u.uid)return Promise.resolve(true);
  if(!joining)joining=(async()=>{try{const r=doc(db,"gate",u.uid);if(!(await getDoc(r)).exists())await setDoc(r,{code:window.GATE});joined=u.uid;return true}catch(e){console.warn(e);return false}finally{joining=null}})();return joining}
@@ -3380,7 +3451,7 @@ async function oqFlush(){
  try{for(const it of OQ.filter(x=>x.from===l)){
   if(me()!==l)break;
   let err=null;
-  try{await Promise.race([addDoc(collection(db,"inbox",it.to,"items"),it.body),new Promise((_,r)=>setTimeout(()=>r({code:"timeout"}),20000))])}catch(e){err=e||{code:"unknown"}}
+  try{const bd=await e2body(it.to,it.body);await Promise.race([addDoc(collection(db,"inbox",it.to,"items"),bd),new Promise((_,r)=>setTimeout(()=>r({code:"timeout"}),20000))])}catch(e){err=e||{code:"unknown"}}
   if(!err){OQ=OQ.filter(x=>x!==it);oqSave(l);continue}
   const c=err.code;
   if(c==="permission-denied"||c==="invalid-argument"||c==="failed-precondition"||c==="not-found"){
@@ -3448,15 +3519,17 @@ window.FB={
  start(){const l=me();if(!l||typeof S==="undefined"||!S||S.login!==l||started===l)return;
   if(window.GATE&&joined!==auth.currentUser.uid){join().then(ok=>{if(ok)FB.start()});return}
   if(!window.GATE)return;
-  unsubs.forEach(f=>f());unsubs=[];started=l;
-  unsubs.push(onSnapshot(collection(db,"pub"),s=>{s.docChanges().forEach(c=>{const id=c.doc.id,d=c.doc.data();if(id===l)return;let pj="";if(d.j){try{const o=okPubData(clean(JSON.parse(d.j)));if(o)o.lg=id;if(o)pj=JSON.stringify(o)}catch(_){}}if(pj)put("sy_pub_"+id,pj);if(d.hb)put("sy_hb_"+id,String(d.hb))});try{refreshPeers()}catch(e){}}));
+  unsubs.forEach(f=>f());unsubs=[];started=l;e2init(l);
+  unsubs.push(onSnapshot(collection(db,"pub"),s=>{s.docChanges().forEach(c=>{const id=c.doc.id,d=c.doc.data();if(id===l){try{const o=JSON.parse(d.j||"{}");if(o&&typeof o.pk==="string"&&o.pk)PKPUB[l]=o.pk}catch(_){}return}let pj="";if(d.j){try{const o=okPubData(clean(JSON.parse(d.j)));if(o)o.lg=id;if(o)pj=JSON.stringify(o)}catch(_){}}if(pj)put("sy_pub_"+id,pj);if(d.hb)put("sy_hb_"+id,String(d.hb))});try{refreshPeers()}catch(e){}}));
   unsubs.push(onSnapshot(collection(db,"market"),s=>{const a=[];s.forEach(c=>{const d=c.data();try{const x=clean({id:c.id,s:d.seller,o:d.name,p:d.p,g:JSON.parse(d.j)});if(Number.isInteger(x.p)&&x.p>=200&&x.p<=1e6&&okGift(x.g))a.push(x)}catch(_){}});put("sy_mkt",JSON.stringify(a));try{softRender()}catch(e){}},console.warn));
   unsubs.push(onSnapshot(collection(db,"umarket"),s=>{const a=[];s.forEach(c=>{const d=c.data();if(Number.isInteger(d.p)&&d.p>=100&&d.p<=1e6&&typeof d.seller==="string")a.push({id:clean(c.id),u:clean(c.id),p:d.p,s:clean(d.seller),n:clean(String(d.name||"").slice(0,40)),ts:Number.isFinite(d.ts)?d.ts:0})});put("sy_mku",JSON.stringify(a));try{softRender()}catch(e){}},console.warn));
   FB.claimId().catch(e=>console.warn(e));
   unsubs.push(onSnapshot(collection(db,"ids"),s=>{const m={};s.forEach(c=>{const n=c.data().n;if(Number.isInteger(n)&&n>0)m[clean(c.id)]=n});put("sy_ids",JSON.stringify(m));try{idsChanged()}catch(e){}},console.warn));
   unsubs.push(onSnapshot(collection(db,"badges"),s=>{const m={};s.forEach(c=>{const a=c.data().list;if(Array.isArray(a))m[c.id]=clean(a)});put("sy_badges",JSON.stringify(m));try{softRender()}catch(e){}},console.warn));
   const procIn=add=>{
-   inQ=inQ.then(async()=>{let any=0;for(const dc of add){if(seenIn.has(dc.id))continue;seenIn.add(dc.id);const d=dc.data();let e=null;try{e=cleanEnv(JSON.parse(d.env))}catch(_){}
+   inQ=inQ.then(async()=>{let any=0;for(const dc of add){if(seenIn.has(dc.id))continue;seenIn.add(dc.id);const d=dc.data();let e=null,raw=null;try{raw=JSON.parse(d.env)}catch(_){}
+    if(raw&&raw.x==="e2e1"&&typeof raw.c==="string"&&typeof raw.e==="string"&&typeof raw.i==="string"){let pt=null;try{pt=await e2dec(l,d.from,raw)}catch(_){}if(pt==null)continue;raw=pt}
+    try{e=cleanEnv(raw)}catch(_){}
     /* «купил подарок» принимаем, только если лота правда больше нет */
     if(e&&e.t==="gsale"){try{if(d.from===l||typeof e.lid!=="string"||!/^[a-z0-9_.-]+$/.test(e.lid)||(await getDoc(doc(db,"market",e.lid))).exists())e=null}catch(_){seenIn.delete(dc.id);continue}}
     /* «купили юзернейм» принимаем, только если лота нет, а юзернейм теперь записан на покупателя */
@@ -4929,5 +5002,86 @@ html #adcat .adc-top button,html #adcat .adc-grid button,html #adcat .adc-in,htm
 html #adcat .adc-grid button,html #adcat .adc-in{border:1px solid var(--ln)}
 html #adcat .adc-bg i{border-radius:6px}
 </style>
+<script>
+/* ===== Настройки по мотивам Telegram: энергосбережение, автоудаление, рекомендованные папки, уведомления по типам ===== */
+(function(){try{
+if(typeof PGX==="undefined"||typeof swRow!=="function")return;
+function pon(k){return!(S&&S.pw&&S.pw[k]===0)}
+function pmode(){return S.perf?"on":(S.pw&&S.pw.auto?"auto":"off")}
+function chip(on,x,v,t){return'<button class="ad-chip'+(on?' on':'')+'" data-x="sx_'+x+'" data-v="'+v+'">'+t+'</button>'}
+function tg(x,v,ic,col,t,s,on){return swRow(ic,col,t,s,"",on).replace('data-a=""','data-x="sx_'+x+'" data-v="'+v+'"')}
+
+/* --- 1. Энергосбережение --- */
+var LOW=false,BAT=null,VO=null;
+function lowCalc(){LOW=!!(BAT&&BAT.level<=0.10&&!BAT.charging)}
+function vid(){var off=S&&S.pw&&S.pw.vid===0;
+ if(off){document.querySelectorAll("video").forEach(function(v){if(!v.dataset.pwp){v.dataset.pwp="1";try{v.pause()}catch(e){}}});
+  if(!VO){VO=new MutationObserver(function(){document.querySelectorAll("video:not([data-pwp])").forEach(function(v){v.dataset.pwp="1";try{v.pause()}catch(e){}})});VO.observe(document.body,{childList:true,subtree:true})}}
+ else if(VO){VO.disconnect();VO=null;document.querySelectorAll("video[data-pwp]").forEach(function(v){delete v.dataset.pwp;try{v.play()}catch(e){}})}}
+function dom(){if(typeof S==="undefined"||!S||!S.login)return;var r=document.documentElement,p=S.pw||{};
+ ["chat","fx","sm","call"].forEach(function(k){r.toggleAttribute("data-pw-"+k,p[k]===0)});
+ if(p.auto&&LOW&&!S.perf)r.setAttribute("data-perf","");vid()}
+if(navigator.getBattery)navigator.getBattery().then(function(b){BAT=b;lowCalc();["levelchange","chargingchange"].forEach(function(e){b.addEventListener(e,function(){lowCalc();dom()})});dom()}).catch(function(){});
+if(typeof chrome==="function"){var _ch=chrome;chrome=function(){var r=_ch.apply(this,arguments);dom();return r};chrome.i=_ch.i}
+if(typeof animOk==="function"){var _ao=animOk;animOk=function(el){return pon("gift")&&_ao(el)}}
+var _an=Element.prototype.animate;
+Element.prototype.animate=function(k,o){if(document.documentElement.hasAttribute("data-pw-sm")){o=(typeof o==="number")?{duration:1}:Object.assign({},o,{duration:1,delay:0})}return _an.call(this,k,o)};
+PGX.perf=function(){var m=pmode(),bat=!!navigator.getBattery;
+ return["Энергосбережение",
+ '<span class="lb">Режим энергосбережения</span><div class="cd"><div class="pad"><div class="ad-chips" style="padding:0">'+chip(m==="off","pwm","off","Выкл.")+chip(m==="auto","pwm","auto","При заряде ≤ 10%")+chip(m==="on","pwm","on","Вкл.")+'</div><p class="nt" style="padding:8px 0 0">'+(m==="auto"&&!bat?'Этот браузер не сообщает уровень заряда, поэтому автовключение здесь не сработает. ':'')+'Автоматически снижать энергопотребление и отключать анимации при заряде менее 10%. «Вкл.» — это лёгкий режим: без размытия и всех анимаций.</p></div></div>'
+ +'<span class="lb">Параметры энергосбережения</span><div class="cd">'
+ +tg("pwt","gift","gift","#af52de","Анимация подарков","NFT и подарки в профиле и чатах",pon("gift"))
+ +tg("pwt","chat","chat","#34c759","Анимации в чатах","Появление и движение сообщений",pon("chat"))
+ +tg("pwt","call","phone","#30b0c7","Анимации звонков","Пульсация и волны на экране звонка",pon("call"))
+ +tg("pwt","vid","cam","#ff9f0a","Автозапуск видео","Видео-баннеры и видео-аватары",pon("vid"))
+ +tg("pwt","fx","spark","#ff375f","Движение частиц","Фоновые эффекты и NFT-узоры",pon("fx"))
+ +'</div><div class="cd">'+tg("pwt","sm","gear","#5e5ce6","Плавные переходы","Анимация перехода между разделами",pon("sm"))+'</div><p class="nt">Вы можете отключить анимацию плавного перехода между разделами приложения.</p>']};
+
+/* --- 2. Автоудаление сообщений + скрытие фото (Конфиденциальность) --- */
+function adelCnt(d,del){if(!d||typeof chats==="undefined")return 0;var lim=Date.now()-d*864e5,n=0;
+ chats.forEach(function(c,i){if(i===0||!c||!c.m)return;var k=c.m.filter(function(m){return!(typeof m[3]==="number"&&m[3]>0&&m[3]<lim)});n+=c.m.length-k.length;if(del&&k.length!==c.m.length)c.m=k});return n}
+function adel(){if(typeof S==="undefined"||!S||!S.login||!(S.adel>0))return 0;if(typeof CED!=="undefined"&&CED!==null)return 0;
+ var n=adelCnt(S.adel,true);if(n){sv();try{refreshChats()}catch(e){}try{var ch=document.getElementById("chat");if(ch&&ch.classList.contains("open")&&chats[cur])drawMsgs(0,1)}catch(e){}}return n}
+setInterval(function(){try{adel()}catch(e){}},60000);setTimeout(function(){try{adel()}catch(e){}},4000);
+var _pv=PGX.priv;
+PGX.priv=function(){var r=_pv.apply(this,arguments),d=S.adel|0,hp=!!(S.pv&&S.pv.hp);
+ var add='<span class="lb">Автоудаление сообщений</span><div class="cd"><div class="pad"><div class="ad-chips" style="padding:0">'+[[0,"Выкл."],[1,"1 день"],[7,"1 неделя"],[31,"1 месяц"]].map(function(z){return chip(d===z[0],"adl",z[0],z[1])}).join("")+'</div><p class="nt" style="padding:8px 0 0">Старые сообщения в чатах удаляются автоматически. Удаляются только у вас, у собеседника они остаются.</p></div></div>'
+ +'<div class="cd">'+tg("hp","1","cam","#2f9bf0","Скрыть фото профиля","Другие увидят вместо него букву",hp)+'</div>';
+ return[r[0],add+r[1]]};
+
+/* --- 3. Рекомендованные папки --- */
+var _ff=fldFilter;
+fldFilter=function(o){var f=(S.fld||[]).filter(function(z){return z.id===CF})[0];if(f&&f.r)return o.filter(function(i){var c=chats[i];return!!c&&(f.r==="new"?c.u>0:(i>0&&!c.gid&&!c.ch))});return _ff(o)};
+var REC=[["new","Новые","Чаты с новыми сообщениями."],["pers","Личные","Сообщения из личных чатов."]];
+PGX.fold=function(){var F=S.fld||[],have={};F.forEach(function(f){if(f.r)have[f.r]=1});var rec=REC.filter(function(z){return!have[z[0]]});
+ return["Папки с чатами",'<div class="pad"><div class="line" style="margin:0"><input id="fnm" placeholder="Название папки" maxlength="20" autocomplete="off" aria-label="Название папки"><button class="btn sm" data-a="fadd">Создать</button></div></div>'
+ +(rec.length?'<span class="lb">Рекомендованные папки</span><div class="cd">'+rec.map(function(z){return'<div class="rw"><div class="t"><b>'+z[1]+'</b><small>'+z[2]+'</small></div><button class="btn sm s" data-x="sx_frec" data-v="'+z[0]+'">Добавить</button></div>'}).join("")+'</div>':'')
+ +(F.length?'<span class="lb">Папки с чатами</span><div class="cd">'+F.map(function(f){return'<button class="rw" data-a="fedit" data-v="'+f.id+'"><div class="ic" style="background:#2f9bf0">'+ico("folder")+'</div><div class="t"><b>'+esc(f.n)+'</b><small>'+(f.r?(f.r==="new"?"Автоматически: непрочитанные":"Автоматически: личные чаты"):f.lg.length+' '+plr(f.lg.length))+'</small></div></button>'}).join("")+'</div>':'<p class="emp"><b>Папок пока нет</b>Создайте папку или добавьте рекомендованную.</p>')]};
+var _fed=PGX.fed;
+PGX.fed=function(a){var f=(S.fld||[]).filter(function(z){return z.id===a})[0];
+ if(f&&f.r)return[f.n,'<p class="nt" style="padding:14px 16px">'+(f.r==="new"?"В этой папке автоматически показываются чаты с непрочитанными сообщениями.":"В этой папке автоматически показываются личные чаты, без групп и каналов.")+'</p><div class="pad"><button class="btn s" data-a="fdel" data-v="'+f.id+'" style="color:#ff6b6b">Удалить папку</button></div>'];
+ return _fed.apply(this,arguments)};
+
+/* --- 4. Уведомления по типам чатов --- */
+var _nt=PGX.ntf;
+PGX.ntf=function(){var r=_nt.apply(this,arguments),n=S.nx2||{};
+ var add='<span class="lb">Уведомления из чатов</span><div class="cd">'+tg("nxt","p","user","#2f9bf0","Личные чаты","Звук, вибрация и баннер",n.p!==0)+tg("nxt","g","chat","#34c759","Группы и каналы","Звук, вибрация и баннер",n.g!==0)+'</div>';
+ var mk='<span class="lb">Не беспокоить</span>';return[r[0],r[1].indexOf(mk)>=0?r[1].replace(mk,add+mk):add+r[1]]};
+if(typeof notifyIn==="function"){var _ni=notifyIn;notifyIn=function(last,open){var n=S&&S.nx2;if(last&&n&&((last.gid||last.ch)?n.g===0:n.p===0))return;return _ni.apply(this,arguments)}}
+
+/* --- обработчик действий sx_* --- */
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest('[data-x^="sx_"]');if(!t||!window.S)return;
+ var a=t.dataset.x.slice(3),v=t.dataset.v;
+ if(a==="pwm"){S.pw=S.pw||{};S.perf=(v==="on");S.perfU=1;S.pw.auto=(v==="auto")?1:0;chrome();if(S.perf)try{ACT.forEach(function(el){if(!el.closest(".big,.stt,.gh,.bf"))aOff(el)})}catch(x){}sv();renderPg()}
+ else if(a==="pwt"){S.pw=S.pw||{};S.pw[v]=pon(v)?0:1;t.classList.toggle("on",pon(v));if(v==="gift"&&S.pw.gift===0)try{ACT.forEach(function(el){aOff(el)})}catch(x){}dom();sv()}
+ else if(a==="adl"){var d=+v,n=adelCnt(d,false);if(d&&n&&!confirm("Будет удалено сообщений: "+n+" (старше выбранного срока). Это нельзя отменить. Продолжить?"))return;S.adel=d;sv();var k=adel();renderPg();if(k)toast("Удалено сообщений: "+k)}
+ else if(a==="hp"){S.pv=S.pv||{};S.pv.hp=!S.pv.hp;t.classList.toggle("on",!!S.pv.hp);sv()}
+ else if(a==="frec"){var F=S.fld=S.fld||[];if(F.length>=8)return toast("Максимум 8 папок");if(F.some(function(f){return f.r===v}))return;var z=REC.filter(function(q){return q[0]===v})[0];if(!z)return;F.push({id:uid("f"),n:z[1],lg:[],r:v});sv();render()}
+ else if(a==="nxt"){S.nx2=S.nx2||{};S.nx2[v]=S.nx2[v]===0?1:0;t.classList.toggle("on",S.nx2[v]!==0);sv()}
+},true);
+document.addEventListener("DOMContentLoaded",function(){});
+setTimeout(dom,0);
+}catch(err){console.warn("settings-add",err)}})();
+</script>
 </body>
 </html>
