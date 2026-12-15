@@ -2909,7 +2909,7 @@ function enterSupport(){var l="sys_support",s=acctState(l);if(!s)s=def({login:l,
 
 /* ===== v5: admin console ===== */
 var ADM={tab:"ov",pi:0,q:"",us:"name",nc:"",ns:"num",nq:"",tg:""};
-var ADT=[["ov","Обзор"],["users","Люди"],["nft","NFT"],["give","Выдача"],["sys","Система"]];
+var ADT=[["ov","Обзор"],["users","Люди"],["nft","NFT"],["give","Выдача"]];
 function admIdx(){for(var i=0;i<ADT.length;i++)if(ADT[i][0]===ADM.tab)return i;return 0}
 function admColN(c){c=c||"sc";if(cx(c)>=0)return COLS[cx(c)].n;return c==="snoop"?"Bags":c==="sold"?"Random items":"Scared Cat"}
 function admLog(t){S.admLog=S.admLog||[];S.admLog.unshift({t:Date.now(),x:t});S.admLog=S.admLog.slice(0,60);sv()}
@@ -2944,8 +2944,7 @@ function admPageH(selfH){var idx=admIdx(),body="";
  else if(ADM.tab==="users")body='<div class="ad-s"><input class="ad-in" placeholder="Поиск по имени или @юзернейму" value="'+esc(ADM.q)+'" oninput="admQ(this.value)" autocapitalize="none" spellcheck="false"></div>'+admChips([["name","Имя"],["coins","Баланс"],["nft","NFT"],["new","Новые"],["prem","Premium"]],ADM.us,"admus")+'<div id="adlist" class="ad-list">'+admUsersList()+'</div>';
  else if(ADM.tab==="nft")body='<div class="ad-s"><input class="ad-in" placeholder="Номер, владелец или модель" value="'+esc(ADM.nq)+'" oninput="admQ(this.value)" autocapitalize="none" spellcheck="false"></div>'+admChips([["","Все"],["sc","Scared Cat"],["snoop","Bags"],["sold","Random"]].concat(COLS.filter(function(c){return!c.off}).map(function(c){return[c.k,c.n]})),ADM.nc,"admnc")+admChips([["num","По номеру"],["val","По ценности"],["rar","По редкости"],["col","По коллекции"],["own","По владельцу"]],ADM.ns,"admns")+'<div id="adlist" class="ad-list">'+admNftList()+'</div>';
  else if(ADM.tab==="give")body=admUserH();
- else body=selfH+'<div class="cd"><span class="lb">Рассылка всем</span><div class="pad"><textarea id="admall" class="ad-in" rows="3" maxlength="300" placeholder="Текст от Sayer" style="width:100%;box-sizing:border-box"></textarea><button class="btn" data-a="admall" style="margin-top:8px">Отправить всем</button></div></div><div class="cd"><span class="lb">Служебное</span><div class="rw"><div class="t"><b>Журнал действий</b><small>'+((S.admLog||[]).length)+' записей</small></div><button class="btn sm s" data-a="admlogx">Очистить</button></div><div class="rw"><div class="t"><b>Кэш превью</b><small>Перерисовать картинки моделей</small></div><button class="btn sm s" data-a="dclr">Сбросить</button></div></div>'
-  +'<div class="cd"><span class="lb">Доступ к любому аккаунту</span><div class="pad"><p class="nt" style="margin:0 0 8px">Логин или @юзернейм — на случай потери пароля/логина. Откроет полный профиль для просмотра и редактирования.</p><input id="admenterkey" class="ad-in" placeholder="логин или @username" autocapitalize="none" spellcheck="false" style="width:100%;box-sizing:border-box;margin-bottom:8px"><button class="btn" data-a="admenterok">Открыть аккаунт</button><div id="admenterst" class="aus"></div></div></div>';
+ else body=admUserH();
  var pi=ADM.pi;ADM.pi=idx;
  return'<div class="ad"><div class="ad-seg" style="--i:'+idx+';--p:'+pi+'">'+ADT.map(function(z,i){return'<button class="'+(i===idx?'on':'')+'" data-a="admt" data-v="'+z[0]+'">'+z[1]+'</button>'}).join("")+'<i></i></div><div class="ad-pane" style="--dx:'+(idx>=pi?1:-1)*26+'px">'+body+'</div></div>'}
 function admUserSheet(lg){var u=admUsers().filter(function(z){return z.lg===lg})[0];if(!u)return;var s=u.s,nm=(s.nums||[]).length,pg=(s.pg||[]).filter(function(i){return i.t!=="nft"}).length;
@@ -3809,7 +3808,7 @@ var C=null;
 function kinds(){var a=[{id:"sc",n:"Scared Cat",list:D.m},{id:"snoop",n:"Bags",list:D.sn},{id:"sold",n:"Random items",list:D.sm}];COLS.forEach(function(c,i){if(c.off)return;a.push({id:"x"+i,xi:i,c:c.k,n:c.n,list:D.X[i]})});return a}
 function make(k,m,b,s){if(k.id==="sc")return{n:0,m:m,b:b,s:s};if(k.id==="snoop")return{n:0,c:"snoop",m:m,b:b,s:0};if(k.id==="sold")return{n:0,c:"sold",m:m,b:BK,s:0};return{n:0,c:k.c,m:m,b:b,s:s}}
 function card(g){var d=document.createElement("div");d.innerHTML=cardH(g);var e=d.firstElementChild;var i=e.querySelector("i");if(i)i.remove();e.classList.add("adc-art");return e.outerHTML}
-var css=document.createElement("style");css.textContent='#adcat{z-index:8}.adc-top{display:flex;align-items:center;gap:10px;padding:10px 12px;color:var(--tx)}.adc-top b{flex:1;font-size:18px}.adc-top button{width:44px;height:44px;border-radius:50%;border:0;background:var(--cd);color:var(--tx);font-size:22px}.adc-body{flex:1;overflow:auto;padding:4px 12px 40px;color:var(--tx)}.adc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.adc-grid button{border:0;background:var(--cd);color:var(--tx);border-radius:18px;padding:6px;font:inherit;font-size:12px;min-width:0;content-visibility:auto;contain-intrinsic-size:140px}.adc-grid button.on,.adc-bg button.on{outline:2px solid var(--tx);outline-offset:-2px}.adc-art{width:100%!important;max-width:none!important;aspect-ratio:1;height:auto!important;margin:0 0 4px!important;pointer-events:none}.adc-big{width:180px;margin:0 auto 12px}.adc-bg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.adc-bg button{border:0;background:none;color:var(--tx);font:inherit;font-size:11px;padding:4px;border-radius:14px;min-width:0;overflow:hidden}.adc-bg i{display:block;height:54px;border-radius:12px;margin-bottom:4px}.adc-in{width:100%;box-sizing:border-box;border:0;border-radius:16px;background:var(--cd);color:var(--tx);font:inherit;font-size:16px;padding:14px;margin:0 0 10px}.adc-go{width:100%;height:52px;border:0;border-radius:26px;background:var(--tx);color:var(--bg);font:inherit;font-size:16px;font-weight:600}';
+var css=document.createElement("style");css.textContent='#adcat{z-index:20}.adc-top{display:flex;align-items:center;gap:10px;padding:10px 12px;color:var(--tx)}.adc-top b{flex:1;font-size:18px}.adc-top button{width:44px;height:44px;border-radius:50%;border:0;background:var(--cd);color:var(--tx);font-size:22px}.adc-body{flex:1;overflow:auto;padding:4px 12px 40px;color:var(--tx)}.adc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.adc-grid button{border:0;background:var(--cd);color:var(--tx);border-radius:18px;padding:6px;font:inherit;font-size:12px;min-width:0;content-visibility:auto;contain-intrinsic-size:140px}.adc-grid button.on,.adc-bg button.on{outline:2px solid var(--tx);outline-offset:-2px}.adc-art{width:100%!important;max-width:none!important;aspect-ratio:1;height:auto!important;margin:0 0 4px!important;pointer-events:none}.adc-big{width:180px;margin:0 auto 12px}.adc-bg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.adc-bg button{border:0;background:none;color:var(--tx);font:inherit;font-size:11px;padding:4px;border-radius:14px;min-width:0;overflow:hidden}.adc-bg i{display:block;height:54px;border-radius:12px;margin-bottom:4px}.adc-in{width:100%;box-sizing:border-box;border:0;border-radius:16px;background:var(--cd);color:var(--tx);font:inherit;font-size:16px;padding:14px;margin:0 0 10px}.adc-go{width:100%;height:52px;border:0;border-radius:26px;background:var(--tx);color:var(--bg);font:inherit;font-size:16px;font-weight:600}';
 document.head.appendChild(css);
 function box(){var o=$("adcat");if(!o){o=document.createElement("section");o.id="adcat";o.className="ovl";$("chat").parentNode.appendChild(o)}return o}
 function shut(){var o=$("adcat");if(o){o.classList.remove("open");o.innerHTML=""}C=null}
@@ -4910,5 +4909,25 @@ addEventListener("scroll",function(){hide(true)},true);addEventListener("resize"
 doc.addEventListener("keydown",function(e){if(e.key==="Escape")hide()});
 })();
 </script>
+<style id="admsimple">
+/* ===== админ-панель: простой плоский вид (только .ad, .ads, #adcat) ===== */
+html .ad *,html .ads *,html #adcat *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important;transition:none!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
+html #adcat{background:var(--bg)!important;z-index:20}
+html .ad .ad-seg{position:static;display:flex;gap:4px;margin:8px 12px;padding:0;border-radius:0;background:none}
+html .ad .ad-seg i{display:none}
+html .ad .ad-seg button{flex:1;border:1px solid var(--ln);border-radius:6px;padding:10px 0;background:none;color:var(--mu);font-size:13px}
+html .ad .ad-seg button.on{background:var(--cd);color:var(--tx);border-color:var(--tx)}
+html .ad .cd,html .ad .ad-list,html .ad .ad-tile,html .ads .ad-stat div,html .ads .cd{border-radius:8px;background:var(--cd);border:1px solid var(--ln)}
+html .ad .ad-in,html .ad .adt,html .ad select,html .ad textarea,html .ad input,html .ads .ad-in{border-radius:6px;border:1px solid var(--ln);background:var(--bg);color:var(--tx)}
+html .ad .btn,html .ads .btn{border-radius:6px}
+html .ad .ad-chip{border-radius:6px;border:1px solid var(--ln);background:none;color:var(--mu)}
+html .ad .ad-chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+html .ad .ad-row:active{transform:none}
+html .ad .adn,html .ads .adn{border-radius:6px}
+html .ad .ad-bar .bar,html .ad .ad-bar .bar i{border-radius:2px}
+html #adcat .adc-top button,html #adcat .adc-grid button,html #adcat .adc-in,html #adcat .adc-go{border-radius:6px}
+html #adcat .adc-grid button,html #adcat .adc-in{border:1px solid var(--ln)}
+html #adcat .adc-bg i{border-radius:6px}
+</style>
 </body>
 </html>
