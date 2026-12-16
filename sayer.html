@@ -1286,6 +1286,17 @@ html[data-pw-fx] .bgfx,html[data-pw-fx] .nfo{display:none!important}
 html[data-pw-sm] *{transition-duration:.01s!important;animation-duration:.01s!important}
 html[data-pw-call] #call *{animation:none!important}
 </style>
+<style id="sxld-css">
+.sxld{position:absolute;left:0;right:0;bottom:0;top:0;z-index:9;display:flex;align-items:center;justify-content:center;background:var(--abg,var(--bg));opacity:1;transition:opacity .4s ease;pointer-events:auto}
+.sxld.mn{right:auto;bottom:auto;z-index:3}
+.sxld.out{opacity:0;pointer-events:none}
+.sxld svg{width:46px;height:46px;animation:sxrot 1s linear infinite}
+.sxld circle{fill:none;stroke-width:4;stroke-linecap:round}
+.sxld .sxt{stroke:var(--ln,rgba(127,127,127,.25))}
+.sxld .sxa{stroke:var(--ac,#5aa9ff);stroke-dasharray:32 126;animation:sxdash 1.4s ease-in-out infinite}
+@keyframes sxrot{to{transform:rotate(360deg)}}
+@keyframes sxdash{0%{stroke-dasharray:12 126}50%{stroke-dasharray:70 126}100%{stroke-dasharray:12 126}}
+</style>
 </head>
 <body>
 <script>
@@ -2790,8 +2801,8 @@ function giftH(a){var l=G(a)?null:MKG().filter(function(z){return z.g.n==a})[0],
  +'<div class="tr"><b>Модель</b><span class="vl"><i class="nm">'+esc(mname(g))+'</i><em class="rc">'+mr+'%</em>'+(!g.c&&g.m===RN?'<em class="rc lgd">легендарный</em>':'')+'</span></div>'+(sd?'':'<div class="tr"><b>Узор</b><span class="vl"><i class="nm">'+symL(g)[g.s].n+'</i><em class="rc">'+symL(g)[g.s].r+'%</em></span></div>')
  +'<div class="tr"><b>Фон</b><span class="vl"><i class="nm">'+b.n+'</i><em class="rc">'+b.r+'%</em></span></div><div class="tr"><b>Ценность</b><span class="vl"><i class="nm">~'+usd(val*RATE)+' $</i><em class="rc" data-a="valq" data-v="'+g.n+'">подробнее</em></span></div></div>'
  
- +(l&&l.s===S.login?'<div class="pad"><p class="nt">Выставлен за '+fn(l.p)+' '+EN+'</p><button class="okb" data-a="unsell" data-v="'+g.n+'">Снять с продажи</button></div>':l?'<div class="pad"><button class="buy" data-a="buy" data-v="'+g.n+'">Купить за '+E+' '+fn(l.p)+' '+EN+'<small>Эквивалентно ~'+usd(l.p*RATE)+' $</small></button></div>':(it&&it.from?'<div class="cd" style="margin:0 12px"><div class="pad">'+sigH(it)+'</div></div>':'')+'<div class="pad"><button class="okb" data-a="gpx">OK</button></div>')}
-document.addEventListener("click",function(e){if(e.target&&e.target.id==="gp")closeGP()});
+ +(l&&l.s===S.login?'<div class="pad"><p class="nt">Выставлен за '+fn(l.p)+' '+EN+'</p><button class="okb" data-a="unsell" data-v="'+g.n+'">Снять с продажи</button></div>':l?'<div class="pad"><button class="buy" data-a="buy" data-v="'+g.n+'">Купить за '+E+' '+fn(l.p)+' '+EN+'<small>Эквивалентно ~'+usd(l.p*RATE)+' $</small></button></div>':(it&&it.from?'<div class="cd" style="margin:0 12px"><div class="pad">'+sigH(it)+'</div></div>':''))}
+document.addEventListener("click",function(e){var t=e.target;if(t&&t.closest&&t.closest("#gp")&&!t.closest("#gpb"))closeGP()});
 /* ===== v9: shop types, chat redesign, gift cards, photos ===== */
 IC.clip='<path d="M16.500 7.500v8a4.500 4.500 0 0 1-9 0v-9a3 3 0 0 1 6 0v8.500a1.500 1.500 0 0 1-3 0V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
 function ribH(r){return r==="m"?'<span class="rib">Маркет</span>':r==="s"?'<span class="rib sld">Продан</span>':''}
@@ -5082,6 +5093,41 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
 document.addEventListener("DOMContentLoaded",function(){});
 setTimeout(dom,0);
 }catch(err){console.warn("settings-add",err)}})();
+</script>
+<script>
+/* ===== Экран загрузки: кольцо с крутящейся полоской, 0–3 с, затем плавно исчезает ===== */
+(function(){try{
+if(typeof anim!=="function"||typeof H==="undefined")return;
+var _anim=anim,tok=0,lastLen=H.length,lastTab=(typeof tab!=="undefined")?tab:"";
+var SVG='<svg viewBox="0 0 50 50" aria-hidden="true"><circle class="sxt" cx="25" cy="25" r="20"/><circle class="sxa" cx="25" cy="25" r="20"/></svg>';
+function pend(el){var n=0;el.querySelectorAll("img").forEach(function(i){if(i.src&&!i.complete)n++});return n}
+function ready(el){return!pend(el)}
+/* что и сколько ждать: min — минимум показа (чтобы не мигало), max — потолок */
+function plan(el,isPg){
+ if(isPg){var nm=H.length?H[H.length-1][0]:"";
+  if(nm==="shop")return{min:700,max:3000,ok:function(){var v=lsGet("sy_mkt");return v!==null&&v!==undefined&&ready(el)}};
+  if(el.querySelector(".prof"))return{min:500,max:2500,ok:function(){return ready(el)}};
+  return{min:0,max:1500,ok:function(){return ready(el)}}}
+ if(tab==="profile")return{min:500,max:2500,ok:function(){return ready(el)}};
+ return{min:0,max:1500,ok:function(){return ready(el)}}}
+function hide(ov){if(!ov||!ov.parentNode)return;ov.classList.add("out");setTimeout(function(){if(ov.parentNode)ov.parentNode.removeChild(ov)},450)}
+function kick(el){
+ var isPg=el&&el.id==="pgb";if(!isPg&&!(el&&el.id==="main"))return;
+ if(isPg){if(H.length<=lastLen){lastLen=H.length;return}lastLen=H.length}
+ else{if(tab===lastTab)return;lastTab=tab;lastLen=H.length}
+ var old=document.querySelectorAll(".sxld");for(var i=0;i<old.length;i++)hide(old[i]);
+ var my=++tok,p=plan(el,isPg),t0=Date.now();
+ if(p.min===0&&p.ok())return;
+ var host=isPg?document.getElementById("pg"):document.getElementById("app"),ov=document.createElement("div");
+ ov.className="sxld";ov.innerHTML=SVG;
+ if(isPg){var tp=host.querySelector(".top");ov.style.top=(tp?tp.offsetHeight:0)+"px"}
+ else{var m=document.getElementById("main");ov.style.left=m.offsetLeft+"px";ov.style.top=m.offsetTop+"px";ov.style.width=m.offsetWidth+"px";ov.style.height=m.offsetHeight+"px";ov.classList.add("mn")}
+ host.appendChild(ov);
+ var iv=setInterval(function(){var d=Date.now()-t0;
+  if(my!==tok||(isPg&&!H.length)||(!isPg&&tab!==lastTab)){clearInterval(iv);hide(ov);return}
+  if(d>=p.max||(d>=p.min&&p.ok())){clearInterval(iv);hide(ov)}},80)}
+anim=function(el){var r=_anim.apply(this,arguments);try{kick(el)}catch(e){}return r};
+}catch(err){console.warn("loader-add",err)}})();
 </script>
 </body>
 </html>
