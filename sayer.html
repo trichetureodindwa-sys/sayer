@@ -1297,6 +1297,26 @@ html[data-pw-call] #call *{animation:none!important}
 @keyframes sxrot{to{transform:rotate(360deg)}}
 @keyframes sxdash{0%{stroke-dasharray:12 126}50%{stroke-dasharray:70 126}100%{stroke-dasharray:12 126}}
 </style>
+<style id="gt-perf">
+/* плавная прокрутка профиля с NFT: плитки вне экрана не рисуются, тяжёлые эффекты на время прокрутки отключены */
+.gtl>.gt{content-visibility:auto;contain-intrinsic-size:auto 120px}
+.gtl>.gt.dr{content-visibility:visible}
+html.scrl .gtl .gift,html.scrl .gtl .mi,html.scrl .gtl .ptx{transition:none!important;filter:none!important}
+html.scrl .gtl .gt{transition:none!important}
+html.scrl .prof .pc,html.scrl .prof .bdbox{transition:none!important}
+</style>
+<style id="sx2-css">
+/* настройки: строки в одну линию, как в макете; кошелёк в минималистичном стиле Gucci */
+#main.sxm .rw .t small{display:none}
+#main.sxm .rw{min-height:54px}
+#main.sxm .rw .ic{border-radius:10px}
+html #main.sxm .cd>.rw.gcw{position:relative;color:#2b1d08;background-color:#e6d2a4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cg fill='none' stroke='%239c7a34' stroke-opacity='.3' stroke-width='1'%3E%3Cpath d='M12 0 24 12 12 24 0 12Z'/%3E%3Ccircle cx='12' cy='12' r='2.600'/%3E%3Ccircle cx='0' cy='0' r='2.600'/%3E%3Ccircle cx='24' cy='0' r='2.600'/%3E%3Ccircle cx='0' cy='24' r='2.600'/%3E%3Ccircle cx='24' cy='24' r='2.600'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(120deg,#f2e4bf,#dcc080 55%,#c9a45c);background-size:24px 24px,100% 100%;background-position:0 0,0 0;background-repeat:repeat,no-repeat;min-height:60px}
+#main.sxm .rw.gcw::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(#0f5132 0 33.3%,#b3202a 33.3% 66.6%,#0f5132 66.6%)}
+#main.sxm .rw.gcw .ic{background:linear-gradient(180deg,#0f5132 0 34%,#b3202a 34% 66%,#0f5132 66%);color:#f4dc92;box-shadow:0 0 0 1px rgba(0,0,0,.18) inset}
+#main.sxm .rw.gcw .t b{color:#2b1d08;font-weight:700;letter-spacing:.03em}
+#main.sxm .rw.gcw .e{color:#6b4f1d;font-weight:700}
+#main.sxm .rw.gcw .ch{color:#6b4f1d}
+</style>
 </head>
 <body>
 <script>
@@ -1535,6 +1555,7 @@ IC.callout='<path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strok
 IC.out='<path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M15 8l4 4-4 4M19 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
 
 function rw(ic,col,t,s,a,vv,e){return'<button class="rw" data-a="'+a+'"'+(vv!==undefined?' data-v="'+vv+'"':'')+'><div class="ic" style="background:'+col+';background:linear-gradient(160deg,color-mix(in srgb,'+col+' 62%,#fff),'+col+')">'+ico(ic)+'</div><div class="t"><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</div>'+(e?'<span class="e">'+e+'</span>':'')+'<span class="ch">'+ico("chev")+'</span></button>'}
+function gcw(t,e,a){return'<button class="rw gcw" data-a="'+a+'"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M3 7a3 3 0 0 1 3-3h11v3H6a1 1 0 0 0 0 2h13a2 2 0 0 1 2 2v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7zm14 7a1.2 1.2 0 1 0 0 2.400A1.200 1.200 0 0 0 17 14z"/></svg></div><div class="t"><b>'+t+'</b></div><span class="e">'+e+'</span><span class="ch">'+ico("chev")+'</span></button>'}
 var ADMIN=false,E='<i class="em"></i>',EN="EM$RL",RATE=0.02,OWN=["Vasya","Katya","Max","Lena","Oleg","Dasha","Ivan","Nika"];
 function fn(n){return Number(n).toLocaleString("en-US")}
 var GH='<svg viewBox="0 0 24 24"><path fill="#fff" fill-rule="evenodd" d="M12 2a8 8 0 0 0-8 8v11l2.700-2 2.600 2 2.700-2 2.700 2 2.600-2L20 21V10a8 8 0 0 0-8-8zM9 10.500a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3zm6 0a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3z"/></svg>';
@@ -1963,12 +1984,13 @@ function renderMain(){setTimeout(gselPaint,0);
   else if(tab==="contacts"){x='<div class="ttl">Контакты</div><div class="cd">'+rw("plus","#34c759","Найти и добавить контакт","По имени или @юзернейму","findc")+rw("user","#7c5cff","Создать группу","Выберите двух или больше людей","gnew")+chats.map(function(c,i){return c.gid?"":'<button class="row" data-a="chat" data-v="'+i+'">'+cav(i)+'<div class="t"><b>'+peerSeal(i)+nmP(cstate(i))+vfc(i)+esc(c.n)+vfr(i)+'</b><small>'+stTxt(i)+'</small></div></button>'}).join("")+'</div>'}
   else if(tab==="settings"){
     x='<div class="hd"><div class="bar"><button class="cb" data-a="qr" aria-label="QR">'+ico("qr")+'</button><span style="display:flex;gap:6px"><button class="cb" data-a="findc" aria-label="Поиск">'+ico("search")+'</button><button class="cb" data-a="pmenu" aria-label="Меню">'+ico("dots")+'</button></span></div>'+avH(stOf(),S.name[0]||"А",S.ph)+'<h2>'+ownSeal()+nmP(stOf())+(myFx()?nfxH(fname(),myFx()):esc(fname()))+'</h2><p>'+(phone()?phone()+' • ':'')+unxH(S.names[S.main],myUx())+'</p></div>'+
-    '<div class="cd">'+rw("user","#2f9bf0","Изменить профиль","Имя, «О себе», оформление ника","pg","acc")+rw("chat","#f59f1c","Настройки чатов","Обои, ночной режим, анимации","pg","chs")+rw("pal","#af52de","Оформление","Палитры и свой цвет","pg","theme")+rw("lock","#34c759","Конфиденциальность","Код-пароль, блокировки, время захода","pg","priv")+rw("bell","#ff453a","Уведомления","Звук, вибрация, не беспокоить","pg","ntf")+rw("pie","#3b6df0","Данные и память","Память, кэш, резервная копия","pg","data")+rw("folder","#2f9bf0","Папки с чатами",(S.fld&&S.fld.length?S.fld.length+" шт.":"Сортировка чатов по папкам"),"pg","fold")+rw("dev","#30b0c7","Устройства",devSub(),"pg","dev")+rw("batt","#ff9f0a","Энергосбережение",S.perf?"Включено":(S.pw&&S.pw.auto?"Авто · при заряде ≤ 10%":"Выкл."),"pg","perf")+'</div>'+
-    '<div class="cd">'+rw("gift","#af52de","Магазин","11 коллекций подарков","pg","shop")+rw("tag","#ff375f","Маркет","Покупка и продажа NFT","pg","mk")+rw("plus","#bf5af2","Sayer Premium",S.prem?"До "+pdate():"1000 "+EN+" за 6 месяцев","prem",undefined,S.prem?"активен":"")+'</div>'+
-    '<div class="cd">'+rw("em","#1e9e55","Баланс: "+cn()+" "+E,"1 "+EN+" = "+RATE.toFixed(2)+" $ · ≈ "+(cn()*RATE).toFixed(2)+" $ · "+(ADMIN?"нажмите: +100":"задания и награды"),"bonus")+rw("trash","#8e8e93","Сбросить данные","Начать заново","reset")+'</div><p class="nt" style="text-align:center;padding:20px"><span class="lg" style="width:48px;height:48px;font-size:34px;display:flex;margin:0 auto 8px"></span>Sayer 1.0'+(ADMIN?'<br><b style="color:#ff453a">BETA · режим администратора</b>':'')+'</p>';
+    (function(){var nu=0;try{nu=nlUnread()}catch(e){}var pm=S.perf?"Вкл.":(S.pw&&S.pw.auto?"Авто":"Выкл.");
+    return'<div class="cd">'+rw("bell","#ff453a","Уведомления","","pg","nls",nu>0?String(nu):"")+rw("gift","#a855f7","Лавка подарков","","pg","shop")+rw("tag","#0a84ff","Маркет","","pg","mk")+rw("star","#e0a526","Sayer Premium","","prem",undefined,S.prem?"активен":"")+rw("em","#16181a",EN,"","bonus",undefined,fn(cn()))+gcw("Кошелёк","≈ "+(cn()*RATE).toFixed(2)+" $","mkmine")+'</div>'+
+    '<div class="cd">'+rw("user","#5e8bff","Мой профиль","","pg","acc")+rw("chat","#34c759","Чаты","","pg","chs")+rw("mega","#ff375f","Звуки и оповещения","","pg","ntf")+rw("shield","#2f7bf0","Приватность","","pg","priv")+rw("dev","#ff9f0a","Устройства","","pg","dev")+rw("folder","#14b8c4","Папки","","pg","fold",undefined,S.fld&&S.fld.length?String(S.fld.length):"")+rw("pie","#6366f1","Хранилище","","pg","data")+rw("batt","#7cc243","Экономия заряда","","pg","perf",undefined,pm)+rw("pal","#8e6cf0","Внешний вид","","pg","theme")+'</div>'+
+    '<div class="cd">'+rw("trash","#8e8e93","Сбросить данные","","reset")+'</div><p class="nt" style="text-align:center;padding:20px"><span class="lg" style="width:48px;height:48px;font-size:34px;display:flex;margin:0 auto 8px"></span>Sayer 1.0'+(ADMIN?'<br><b style="color:#ff453a">BETA · режим администратора</b>':'')+'</p>'})();
   }else if(tab==="profile"){x=profH()}
   else if(tab==="calls"){x=callsH()}
-  m.innerHTML=x;watch(m);
+  m.innerHTML=x;m.classList.toggle("sxm",tab==="settings");watch(m);
   if(tab==="profile"&&tipOn()){clearTimeout(tipT);tipT=setTimeout(hideTip,4500)}
 }
 function go(n,a){NFS={};if(n==="shop"&&!(H.length&&H[H.length-1][0]==="shop"))SHT="g";if(n==="acc"){SHT="g";NK=null;NKTAB="lib";NKC="all"}if(tab==="profile")hideTip();H.push([n,a]);$("pg").classList.add("open");renderPg();anim($("pgb"))}
